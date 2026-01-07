@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category | EliteShop</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --primary: #232f3e;
+        --accent: #febd69;
+        --light-bg: #f3f3f3;
+        --success: #067d62;
+        --danger: #c7511f;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: var(--light-bg);
+        font-family: "Amazon Ember", "Segoe UI", Roboto, sans-serif;
+        overflow-x: hidden;
+      }
+      .navbar {
+        background: linear-gradient(
+          135deg,
+          #232f3e 0%,
+          #37475a 100%
+        ) !important;
+        padding: 0.8rem 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        color: white !important;
+        font-size: 1.6rem;
+        letter-spacing: -0.5px;
+        transition: transform 0.3s;
+      }
+      .navbar-brand:hover {
+        transform: scale(1.05);
+      }
+      .cart-icon-wrapper {
+        position: relative;
+        cursor: pointer;
+        color: white;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 4px;
+      }
+      .cart-icon-wrapper:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+      .cart-count {
+        animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+        padding: 20px 0;
+      }
+      .product-card {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        animation: slideInUp 0.5s ease forwards;
+        opacity: 0;
+      }
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+      .product-card:hover::before {
+        left: 100%;
+      }
+      .product-card:hover {
+        border-color: #ff9900;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transform: translateY(-5px);
+      }
+      .product-img {
+        height: 200px;
+        object-fit: contain;
+        width: 100%;
+        margin-bottom: 15px;
+        transition: transform 0.3s;
+      }
+      .product-name {
+        font-size: 0.95rem;
+        color: #0066c0;
+        margin-bottom: 8px;
+        font-weight: 500;
+        line-height: 1.4;
+        height: 40px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .rating {
+        color: #ffa41c;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+      .price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #b12704;
+        margin-bottom: 10px;
+      }
+      .original-price {
+        text-decoration: line-through;
+        color: #565959;
+        font-size: 0.9rem;
+        margin-left: 8px;
+      }
+      .discount-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #cc0c39;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      #cartSidebar {
+        position: fixed;
+        right: -400px;
+        top: 0;
+        width: 400px;
+        height: 100%;
+        background: white;
+        z-index: 2000;
+        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+      @media (max-width: 450px) {
+        #cartSidebar {
+          width: 100%;
+          right: -100%;
+        }
+      }
+      #cartSidebar.active {
+        right: 0;
+      }
+      .cart-header {
+        padding: 20px;
+        border-bottom: 2px solid #e7e7e7;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      }
+      .cart-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      .cart-footer {
+        border-top: 2px solid #e7e7e7;
+        padding: 20px;
+        background: #f8f9fa;
+      }
+      .cart-item {
+        background: white;
+        border: 1px solid #e7e7e7;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+        transition: all 0.3s;
+        animation: slideInRight 0.4s ease;
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .cart-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .remove-item {
+        cursor: pointer;
+        transition: all 0.3s;
+        padding: 5px;
+        border-radius: 50%;
+      }
+      .remove-item:hover {
+        background-color: #fee;
+        color: #c7511f !important;
+        transform: rotate(90deg);
+      }
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        z-index: 1999;
+        animation: fadeIn 0.3s;
+      }
+      .btn-add {
+        background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+        border: 1px solid #a88734;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #111;
+        transition: all 0.3s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .btn-add:hover {
+        background: linear-gradient(to bottom, #f5d78e, #edb83a);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+      .btn-add:active {
+        transform: translateY(0);
+      }
+      .btn-checkout {
+        background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        color: white;
+        padding: 14px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+      }
+      .btn-checkout:hover {
+        background: linear-gradient(135deg, #ff8800 0%, #ff6600 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 153, 0, 0.4);
+      }
+      .btn-buy {
+        background: linear-gradient(135deg, #067d62 0%, #055a47 100%);
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-weight: 600;
+        padding: 8px 16px;
+        transition: all 0.3s;
+      }
+      .btn-buy:hover {
+        background: linear-gradient(135deg, #055a47 0%, #044536 100%);
+        transform: scale(1.05);
+      }
+      .empty-cart-msg {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+      }
+      .empty-cart-icon {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+      .modal.fade .modal-dialog {
+        transform: scale(0.7);
+        opacity: 0;
+        transition: all 0.3s;
+      }
+      .modal.show .modal-dialog {
+        transform: scale(1);
+        opacity: 1;
+      }
+      .success-icon {
+        animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+      @keyframes successPop {
+        0% {
+          transform: scale(0) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.2) rotate(180deg);
+        }
+        100% {
+          transform: scale(1) rotate(360deg);
+        }
+      }
+      .product-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .product-card:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .product-card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .product-card:nth-child(4) {
+        animation-delay: 0.25s;
+      }
+      .product-card:nth-child(5) {
+        animation-delay: 0.3s;
+      }
+      .product-card:nth-child(6) {
+        animation-delay: 0.35s;
+      }
+      .product-card:nth-child(7) {
+        animation-delay: 0.4s;
+      }
+      .product-card:nth-child(8) {
+        animation-delay: 0.45s;
+      }
+      .product-card:nth-child(9) {
+        animation-delay: 0.5s;
+      }
+      .product-card:nth-child(10) {
+        animation-delay: 0.55s;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">EliteShop.</a>
+        <button
+          class="navbar-toggler border-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <i class="bi bi-list text-white fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Home</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-white"
+                href="#"
+                data-bs-toggle="dropdown"
+                >Categories</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="category.html?type=electronics"
+                    >Electronics</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="category.html?type=fashion"
+                    >Fashion</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="category.html?type=sports"
+                    >Sports</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="about-us.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="contact-us.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <div class="cart-icon-wrapper" id="openCart">
+                <i class="bi bi-cart3 fs-3"></i>
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count"
+                  >0</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li
+            class="breadcrumb-item active text-capitalize"
+            id="breadcrumb-category"
+          >
+            Category
+          </li>
+        </ol>
+      </nav>
+
+      <div class="bg-white border p-4 rounded shadow-sm">
+        <h2 class="fw-bold text-capitalize mb-4" id="category-title">
+          Loading Category...
+        </h2>
+        <div class="product-grid" id="category-grid"></div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-body text-center p-5">
+            <div class="success-icon">
+              <i
+                class="bi bi-check-circle-fill text-success"
+                style="font-size: 5rem"
+              ></i>
+            </div>
+            <h4 class="mt-3 fw-bold">Added to Cart!</h4>
+            <p class="text-muted mb-4">
+              Item has been successfully added to your basket
+            </p>
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-outline-secondary flex-fill"
+                data-bs-dismiss="modal"
+              >
+                Continue Shopping
+              </button>
+              <button
+                class="btn btn-checkout flex-fill"
+                data-bs-dismiss="modal"
+                id="viewCartBtn"
+              >
+                View Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="productModalTitle"></h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-5">
+                <img
+                  id="productModalImg"
+                  src=""
+                  class="img-fluid rounded"
+                  alt=""
+                />
+                <div class="mt-3">
+                  <span
+                    class="badge bg-danger fs-6"
+                    id="productModalDiscount"
+                  ></span>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="mb-3">
+                  <div
+                    class="rating text-warning fs-5"
+                    id="productModalRating"
+                  ></div>
+                </div>
+                <div class="mb-3">
+                  <h3
+                    class="text-danger fw-bold d-inline"
+                    id="productModalPrice"
+                  ></h3>
+                  <span
+                    class="text-muted text-decoration-line-through ms-2"
+                    id="productModalOldPrice"
+                  ></span>
+                </div>
+                <div class="mb-4">
+                  <h6 class="fw-bold">Product Description</h6>
+                  <p class="text-muted" id="productModalDescription"></p>
+                </div>
+                <div class="mb-4">
+                  <h6 class="fw-bold">Customer Reviews</h6>
+                  <div id="productModalReviews"></div>
+                </div>
+                <div class="mb-3">
+                  <label class="fw-bold mb-2">Quantity:</label>
+                  <div class="d-flex align-items-center gap-3">
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="modalDecreaseQty"
+                    >
+                      -
+                    </button>
+                    <span class="fw-bold fs-5" id="modalQuantity">1</span>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="modalIncreaseQty"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-add flex-fill" id="modalAddToCart">
+                    <i class="bi bi-cart-plus"></i> Add to Cart
+                  </button>
+                  <button class="btn btn-buy flex-fill" id="modalBuyNow">
+                    <i class="bi bi-lightning-fill"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div id="cartSidebar">
+      <div class="cart-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <h4 class="m-0 fw-bold">
+            <i class="bi bi-cart3 me-2"></i>Shopping Cart
+          </h4>
+          <button class="btn-close" id="closeCart"></button>
+        </div>
+        <div class="mt-2">
+          <small class="text-muted"
+            ><span class="cart-count">0</span> item(s) in cart</small
+          >
+        </div>
+      </div>
+      <div class="cart-body" id="cartItemsList"></div>
+      <div class="cart-footer">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">Subtotal:</h5>
+          <h4 class="m-0 fw-bold text-danger" id="subtotalPrice">$0.00</h4>
+        </div>
+        <button class="btn btn-checkout w-100 mb-2" id="checkoutBtn">
+          <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+        </button>
+        <button class="btn btn-outline-danger w-100" id="clearCartBtn">
+          <i class="bi bi-trash me-2"></i>Clear Cart
+        </button>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5 class="fw-bold mb-4 text-warning">EliteShop.</h5>
+
+            <p class="text-secondary">
+              Providing premium quality products since 2020. Your one-stop shop
+              for everything professional and minimalist.
+            </p>
+
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+
+              <a href="#" class="text-white"><i class="bi bi-twitter-x"></i></a>
+
+              <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Quick Links</h6>
+
+            <ul class="list-unstyled text-secondary">
+              <li class="mb-2">
+                <a href="#" class="text-decoration-none text-secondary">Home</a>
+              </li>
+
+              <li class="mb-2">
+                <a
+                  href="about-us.html"
+                  class="text-decoration-none text-secondary"
+                  >About Us</a
+                >
+              </li>
+
+              <li class="mb-2">
+                <a
+                  href="contact-us.html"
+                  class="text-decoration-none text-secondary"
+                  >Contact Us</a
+                >
+              </li>
+
+              <li class="mb-2">
+                <a href="#" class="text-decoration-none text-secondary"
+                  >Privacy Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Support</h6>
+
+            <ul class="list-unstyled text-secondary">
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#accountModal"
+                  class="text-decoration-none text-secondary"
+                  >My Account</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#trackingModal"
+                  class="text-decoration-none text-secondary"
+                  >Order Tracking</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#returnsModal"
+                  class="text-decoration-none text-secondary"
+                  >Returns & Refunds</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Join our Newsletter</h6>
+
+            <p class="text-secondary">
+              Get exclusive deals and updates straight to your inbox.
+            </p>
+
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Email address"
+              />
+
+              <button class="btn btn-warning fw-bold" type="button">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 border-secondary" />
+
+        <div class="text-center text-secondary small">
+          <p>
+            &copy; 2026 EliteShop eCommerce. Designed for professional
+            showcasing.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="accountModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title">My Account</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4 text-center">
+            <i class="bi bi-person-circle display-1 text-primary mb-3"></i>
+            <h5>Welcome Back!</h5>
+            <p class="text-muted">
+              Please sign in to view your orders and profile.
+            </p>
+            <form class="text-start mt-3">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="name@example.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" />
+              </div>
+              <button type="button" class="btn btn-warning w-100 fw-bold">
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="trackingModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Track Your Order</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label">Order ID</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="e.g. #ES-998273"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                placeholder="registered email"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary w-100 fw-bold"
+              id="trackOrderBtn"
+            >
+              Check Status
+            </button>
+            <div id="trackResult" class="mt-3 text-center d-none">
+              <div class="alert alert-info">
+                Order Status: <span class="fw-bold">In Transit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="returnsModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title">Returns & Refunds Portal</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row">
+              <div class="col-md-6 border-end">
+                <h6>Return Process</h6>
+                <ol class="small text-muted">
+                  <li>Select the item from your order history.</li>
+                  <li>Print the pre-paid shipping label.</li>
+                  <li>Drop off the package at any partner hub.</li>
+                </ol>
+              </div>
+              <div class="col-md-6">
+                <h6>Start a Return</h6>
+                <input
+                  type="text"
+                  class="form-control mb-2"
+                  placeholder="Order Number"
+                />
+                <textarea
+                  class="form-control mb-2"
+                  rows="2"
+                  placeholder="Reason for return"
+                ></textarea>
+                <button class="btn btn-outline-danger w-100 btn-sm">
+                  Request Return
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        let cart = [];
+        const urlParams = new URLSearchParams(window.location.search);
+        const catType = urlParams.get("type") || "electronics";
+
+        const categoryDB = {
+          electronics: [
+            {
+              id: "elec-1",
+              name: "Pro Wireless Mouse Gaming",
+              price: 49.99,
+              oldPrice: 79.99,
+              rating: 4.5,
+              discount: 38,
+              img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop",
+              description:
+                "Precision tracking with customizable DPI settings. Perfect for gaming and professional work with ergonomic design.",
+              reviews: [
+                {
+                  author: "Mike T.",
+                  rating: 5,
+                  comment: "Best mouse I've owned!",
+                },
+                { author: "Sarah K.", rating: 4, comment: "Great for gaming." },
+              ],
+            },
+            {
+              id: "elec-2",
+              name: "Mechanical Keyboard RGB Pro",
+              price: 129.99,
+              oldPrice: 189.99,
+              rating: 4.8,
+              discount: 32,
+              img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop",
+              description:
+                "Cherry MX switches with customizable RGB lighting. Anti-ghosting technology for seamless typing.",
+              reviews: [
+                {
+                  author: "John D.",
+                  rating: 5,
+                  comment: "Amazing tactile feedback!",
+                },
+                {
+                  author: "Emma L.",
+                  rating: 5,
+                  comment: "Love the RGB effects.",
+                },
+              ],
+            },
+            {
+              id: "elec-3",
+              name: "USB-C Hub Multi-Port Elite",
+              price: 59.99,
+              oldPrice: 89.99,
+              rating: 4.6,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=400&h=400&fit=crop",
+              description:
+                "All-in-one connectivity with HDMI 4K, USB 3.0, and SD card reader. Aluminum construction for durability.",
+              reviews: [
+                {
+                  author: "David R.",
+                  rating: 5,
+                  comment: "Essential for my laptop!",
+                },
+                { author: "Lisa M.", rating: 4, comment: "Works perfectly." },
+              ],
+            },
+            {
+              id: "elec-4",
+              name: "Webcam 1080P HD Pro",
+              price: 89.99,
+              oldPrice: 139.99,
+              rating: 4.7,
+              discount: 36,
+              img: "Assets/Webcam-1080P-HD-Pro.jpeg",
+              description:
+                "Crystal-clear video with autofocus and low-light correction. Built-in noise-cancelling microphone.",
+              reviews: [
+                {
+                  author: "Tom B.",
+                  rating: 5,
+                  comment: "Perfect for video calls!",
+                },
+                {
+                  author: "Rachel W.",
+                  rating: 4,
+                  comment: "Great quality image.",
+                },
+              ],
+            },
+            {
+              id: "elec-5",
+              name: 'Portable Monitor 15.6" 4K',
+              price: 249.99,
+              oldPrice: 349.99,
+              rating: 4.8,
+              discount: 29,
+              img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop",
+              description:
+                "Ultra-portable 4K display with USB-C connectivity. Perfect for professionals on the go.",
+              reviews: [
+                {
+                  author: "Alex G.",
+                  rating: 5,
+                  comment: "Second screen game-changer!",
+                },
+                {
+                  author: "Nina S.",
+                  rating: 5,
+                  comment: "Excellent color accuracy.",
+                },
+              ],
+            },
+            {
+              id: "elec-6",
+              name: "Wireless Charging Pad Fast",
+              price: 39.99,
+              oldPrice: 59.99,
+              rating: 4.4,
+              discount: 33,
+              img: "Assets/Wireless-Charging-Pad-Fast.jpeg",
+              description:
+                "15W fast wireless charging with LED indicator. Compatible with all Qi-enabled devices.",
+              reviews: [
+                { author: "Chris H.", rating: 4, comment: "Charges quickly!" },
+                {
+                  author: "Sophie J.",
+                  rating: 5,
+                  comment: "No more cable mess.",
+                },
+              ],
+            },
+            {
+              id: "elec-7",
+              name: "Smart LED Bulbs RGB 4-Pack",
+              price: 34.99,
+              oldPrice: 54.99,
+              rating: 4.5,
+              discount: 36,
+              img: "https://images.unsplash.com/photo-1563089145-599997674d42?w=400&h=400&fit=crop",
+              description:
+                "Color-changing smart bulbs with voice control. Schedule lighting and create custom scenes.",
+              reviews: [
+                {
+                  author: "Paul M.",
+                  rating: 5,
+                  comment: "Love the color options!",
+                },
+                {
+                  author: "Kelly N.",
+                  rating: 4,
+                  comment: "Easy setup with app.",
+                },
+              ],
+            },
+            {
+              id: "elec-8",
+              name: "External SSD 1TB Ultra Fast",
+              price: 149.99,
+              oldPrice: 219.99,
+              rating: 4.9,
+              discount: 32,
+              img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=400&fit=crop",
+              description:
+                "Lightning-fast data transfer with USB 3.2 Gen 2. Compact and durable aluminum design.",
+              reviews: [
+                {
+                  author: "Ryan K.",
+                  rating: 5,
+                  comment: "Incredibly fast transfers!",
+                },
+                {
+                  author: "Maria V.",
+                  rating: 5,
+                  comment: "Perfect for video editing.",
+                },
+              ],
+            },
+            {
+              id: "elec-9",
+              name: "Smart Plug Wi-Fi 4-Pack",
+              price: 29.99,
+              oldPrice: 49.99,
+              rating: 4.6,
+              discount: 40,
+              img: "Assets/Smart-Plug-Wi-Fi-4-Pack.jpeg",
+              description:
+                "Control any device remotely with voice commands. Energy monitoring and scheduling features.",
+              reviews: [
+                {
+                  author: "Steve L.",
+                  rating: 5,
+                  comment: "Home automation made easy!",
+                },
+                {
+                  author: "Anna C.",
+                  rating: 4,
+                  comment: "Works with Alexa perfectly.",
+                },
+              ],
+            },
+            {
+              id: "elec-10",
+              name: "Laptop Cooling Pad RGB",
+              price: 44.99,
+              oldPrice: 69.99,
+              rating: 4.5,
+              discount: 36,
+              img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&h=400&fit=crop",
+              description:
+                "Six quiet fans with adjustable RGB lighting. Ergonomic design with multiple height settings.",
+              reviews: [
+                {
+                  author: "Jake F.",
+                  rating: 5,
+                  comment: "Laptop runs much cooler!",
+                },
+                {
+                  author: "Olivia M.",
+                  rating: 4,
+                  comment: "Great for gaming laptops.",
+                },
+              ],
+            },
+          ],
+          fashion: [
+            {
+              id: "fash-1",
+              name: "Classic Leather Jacket Premium",
+              price: 179.99,
+              oldPrice: 279.99,
+              rating: 4.7,
+              discount: 36,
+              img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
+              description:
+                "Genuine leather with timeless design. Perfect fit with interior pockets and soft lining.",
+              reviews: [
+                {
+                  author: "Ben H.",
+                  rating: 5,
+                  comment: "Quality leather, perfect fit!",
+                },
+                {
+                  author: "Amy R.",
+                  rating: 4,
+                  comment: "Stylish and comfortable.",
+                },
+              ],
+            },
+            {
+              id: "fash-2",
+              name: "Designer Sunglasses Polarized",
+              price: 89.99,
+              oldPrice: 149.99,
+              rating: 4.8,
+              discount: 40,
+              img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&h=400&fit=crop",
+              description:
+                "UV400 protection with polarized lenses. Lightweight frame with premium case included.",
+              reviews: [
+                {
+                  author: "Dan W.",
+                  rating: 5,
+                  comment: "Best sunglasses ever!",
+                },
+                {
+                  author: "Grace P.",
+                  rating: 5,
+                  comment: "Crystal clear vision.",
+                },
+              ],
+            },
+            {
+              id: "fash-3",
+              name: "Luxury Watch Automatic",
+              price: 299.99,
+              oldPrice: 499.99,
+              rating: 4.9,
+              discount: 40,
+              img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop",
+              description:
+                "Swiss movement with sapphire crystal. Water-resistant with genuine leather strap.",
+              reviews: [
+                {
+                  author: "Tyler J.",
+                  rating: 5,
+                  comment: "Stunning timepiece!",
+                },
+                {
+                  author: "Helen D.",
+                  rating: 5,
+                  comment: "Worth every penny.",
+                },
+              ],
+            },
+            {
+              id: "fash-4",
+              name: "Designer Handbag Leather",
+              price: 199.99,
+              oldPrice: 329.99,
+              rating: 4.6,
+              discount: 39,
+              img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=400&fit=crop",
+              description:
+                "Genuine leather with multiple compartments. Adjustable strap with gold-tone hardware.",
+              reviews: [
+                {
+                  author: "Brian S.",
+                  rating: 5,
+                  comment: "Beautiful and practical!",
+                },
+                {
+                  author: "Diana F.",
+                  rating: 4,
+                  comment: "Spacious and stylish.",
+                },
+              ],
+            },
+            {
+              id: "fash-5",
+              name: "Running Shoes Performance",
+              price: 119.99,
+              oldPrice: 179.99,
+              rating: 4.7,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop",
+              description:
+                "Breathable mesh with responsive cushioning. Lightweight design for maximum performance.",
+              reviews: [
+                {
+                  author: "Eric N.",
+                  rating: 5,
+                  comment: "Most comfortable running shoes!",
+                },
+                {
+                  author: "Carol B.",
+                  rating: 5,
+                  comment: "Great support and grip.",
+                },
+              ],
+            },
+            {
+              id: "fash-6",
+              name: "Cashmere Scarf Luxury",
+              price: 79.99,
+              oldPrice: 129.99,
+              rating: 4.8,
+              discount: 38,
+              img: "Assets/Cashmere-Scarf-Luxury.jpeg",
+              description:
+                "100% pure cashmere with elegant design. Soft and warm, perfect for cold weather styling.",
+              reviews: [
+                {
+                  author: "Greg T.",
+                  rating: 5,
+                  comment: "Incredibly soft and warm!",
+                },
+                {
+                  author: "Laura K.",
+                  rating: 5,
+                  comment: "Luxury quality scarf.",
+                },
+              ],
+            },
+            {
+              id: "fash-7",
+              name: "Denim Jeans Slim Fit",
+              price: 69.99,
+              oldPrice: 109.99,
+              rating: 4.5,
+              discount: 36,
+              img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop",
+              description:
+                "Premium denim with stretch comfort. Modern slim fit with reinforced stitching for durability.",
+              reviews: [
+                {
+                  author: "Ian M.",
+                  rating: 4,
+                  comment: "Perfect fit and comfortable!",
+                },
+                {
+                  author: "Jessica Y.",
+                  rating: 5,
+                  comment: "Great quality denim.",
+                },
+              ],
+            },
+            {
+              id: "fash-8",
+              name: "Winter Parka Waterproof",
+              price: 149.99,
+              oldPrice: 239.99,
+              rating: 4.7,
+              discount: 38,
+              img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=400&fit=crop",
+              description:
+                "Insulated winter coat with waterproof shell. Removable hood and multiple pockets for convenience.",
+              reviews: [
+                {
+                  author: "Keith P.",
+                  rating: 5,
+                  comment: "Warm and windproof!",
+                },
+                {
+                  author: "Monica Z.",
+                  rating: 4,
+                  comment: "Great for winter weather.",
+                },
+              ],
+            },
+            {
+              id: "fash-9",
+              name: "Silk Tie Collection 3-Pack",
+              price: 49.99,
+              oldPrice: 89.99,
+              rating: 4.6,
+              discount: 44,
+              img: "Assets/Silk-Tie-Collection-3-Pack.jpeg",
+              description:
+                "Premium silk ties in classic patterns. Perfect for professional and formal occasions.",
+              reviews: [
+                {
+                  author: "Neil A.",
+                  rating: 5,
+                  comment: "Excellent quality silk!",
+                },
+                {
+                  author: "Patricia Q.",
+                  rating: 4,
+                  comment: "Beautiful patterns and colors.",
+                },
+              ],
+            },
+            {
+              id: "fash-10",
+              name: "Leather Belt Premium",
+              price: 39.99,
+              oldPrice: 69.99,
+              rating: 4.5,
+              discount: 43,
+              img: "Assets/Leather-Belt-Premium.jpeg",
+              description:
+                "Full-grain leather belt with solid brass buckle. Adjustable fit with classic styling.",
+              reviews: [
+                {
+                  author: "Oscar E.",
+                  rating: 5,
+                  comment: "High-quality leather!",
+                },
+                {
+                  author: "Quinn R.",
+                  rating: 4,
+                  comment: "Great everyday belt.",
+                },
+              ],
+            },
+          ],
+          sports: [
+            {
+              id: "spor-1",
+              name: "Smart Yoga Mat Premium",
+              price: 59.99,
+              oldPrice: 89.99,
+              rating: 4.8,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop",
+              description:
+                "Non-slip surface with alignment lines. Eco-friendly material with carrying strap included.",
+              reviews: [
+                { author: "Sam O.", rating: 5, comment: "Best yoga mat ever!" },
+                {
+                  author: "Tina U.",
+                  rating: 5,
+                  comment: "Great grip and cushioning.",
+                },
+              ],
+            },
+            {
+              id: "spor-2",
+              name: "Adjustable Dumbbells Set",
+              price: 199.99,
+              oldPrice: 299.99,
+              rating: 4.7,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=400&fit=crop",
+              description:
+                "Space-saving adjustable weights from 5-52.5 lbs. Quick dial adjustment for fast weight changes.",
+              reviews: [
+                {
+                  author: "Victor I.",
+                  rating: 5,
+                  comment: "Saves so much space!",
+                },
+                {
+                  author: "Wendy X.",
+                  rating: 4,
+                  comment: "Great for home gym.",
+                },
+              ],
+            },
+            {
+              id: "spor-3",
+              name: "Resistance Bands Set Pro",
+              price: 29.99,
+              oldPrice: 49.99,
+              rating: 4.6,
+              discount: 40,
+              img: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&h=400&fit=crop",
+              description:
+                "Five resistance levels with handles and anchor. Portable workout solution with carry bag.",
+              reviews: [
+                {
+                  author: "Xavier L.",
+                  rating: 5,
+                  comment: "Versatile workout tool!",
+                },
+                {
+                  author: "Yara C.",
+                  rating: 4,
+                  comment: "Good quality bands.",
+                },
+              ],
+            },
+            {
+              id: "spor-4",
+              name: "Running Water Bottle Belt",
+              price: 24.99,
+              oldPrice: 39.99,
+              rating: 4.5,
+              discount: 38,
+              img: "Assets/water-bottle-belt.jpeg",
+              description:
+                "Hands-free hydration belt with phone pocket. Adjustable fit with reflective strips for safety.",
+              reviews: [
+                {
+                  author: "Zach V.",
+                  rating: 4,
+                  comment: "Perfect for long runs!",
+                },
+                {
+                  author: "Alice B.",
+                  rating: 5,
+                  comment: "Comfortable and practical.",
+                },
+              ],
+            },
+            {
+              id: "spor-5",
+              name: "Foam Roller Massage",
+              price: 34.99,
+              oldPrice: 54.99,
+              rating: 4.7,
+              discount: 36,
+              img: "Assets/foam-roller-massage.jpeg",
+              description:
+                "High-density foam for deep tissue massage. Perfect for muscle recovery and flexibility training.",
+              reviews: [
+                {
+                  author: "Bob D.",
+                  rating: 5,
+                  comment: "Great for sore muscles!",
+                },
+                {
+                  author: "Cathy E.",
+                  rating: 4,
+                  comment: "Helps with recovery.",
+                },
+              ],
+            },
+            {
+              id: "spor-6",
+              name: "Tennis Racket Professional",
+              price: 129.99,
+              oldPrice: 199.99,
+              rating: 4.8,
+              discount: 35,
+              img: "Assets/Tennis-Racket-Professional.jpeg",
+              description:
+                "Carbon fiber construction with balanced weight. Pre-strung and ready to play with cover included.",
+              reviews: [
+                {
+                  author: "Drew F.",
+                  rating: 5,
+                  comment: "Excellent control and power!",
+                },
+                { author: "Emma G.", rating: 5, comment: "Pro-level quality." },
+              ],
+            },
+            {
+              id: "spor-7",
+              name: "Basketball Official Size",
+              price: 39.99,
+              oldPrice: 59.99,
+              rating: 4.6,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=400&h=400&fit=crop",
+              description:
+                "Regulation size with premium grip. Suitable for indoor and outdoor play with air pump included.",
+              reviews: [
+                {
+                  author: "Fiona H.",
+                  rating: 5,
+                  comment: "Great bounce and grip!",
+                },
+                {
+                  author: "George I.",
+                  rating: 4,
+                  comment: "Durable basketball.",
+                },
+              ],
+            },
+            {
+              id: "spor-8",
+              name: "Cycling Gloves Padded",
+              price: 24.99,
+              oldPrice: 39.99,
+              rating: 4.5,
+              discount: 38,
+              img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop",
+              description:
+                "Shock-absorbing padding with breathable mesh. Touchscreen compatible fingertips for convenience.",
+              reviews: [
+                {
+                  author: "Henry J.",
+                  rating: 4,
+                  comment: "Comfortable for long rides!",
+                },
+                {
+                  author: "Iris K.",
+                  rating: 5,
+                  comment: "Great padding and fit.",
+                },
+              ],
+            },
+            {
+              id: "spor-9",
+              name: "Jump Rope Speed Training",
+              price: 19.99,
+              oldPrice: 34.99,
+              rating: 4.7,
+              discount: 43,
+              img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&h=400&fit=crop",
+              description:
+                "Adjustable length with ball bearings. Lightweight aluminum handles for smooth rotation.",
+              reviews: [
+                {
+                  author: "Jack L.",
+                  rating: 5,
+                  comment: "Perfect for cardio workouts!",
+                },
+                { author: "Karen M.", rating: 4, comment: "Smooth and fast." },
+              ],
+            },
+            {
+              id: "spor-10",
+              name: "Swimming Goggles Anti-Fog",
+              price: 29.99,
+              oldPrice: 49.99,
+              rating: 4.6,
+              discount: 40,
+              img: "https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=400&h=400&fit=crop",
+              description:
+                "UV protection with leak-proof seal. Anti-fog coating with adjustable straps for perfect fit.",
+              reviews: [
+                { author: "Liam N.", rating: 5, comment: "Never fog up!" },
+                {
+                  author: "Mia O.",
+                  rating: 4,
+                  comment: "Comfortable and clear.",
+                },
+              ],
+            },
+          ],
+        };
+
+        let modalQuantity = 1;
+        let currentModalProduct = null;
+
+        $("#breadcrumb-category, #category-title").text(catType);
+
+        function renderCategory() {
+          const products = categoryDB[catType];
+          const grid = $("#category-grid");
+          grid.empty();
+
+          products.forEach((p) => {
+            const stars =
+              "★".repeat(Math.floor(p.rating)) +
+              "☆".repeat(5 - Math.floor(p.rating));
+            grid.append(`
+                <div class="product-card">
+                    <div class="discount-badge">${p.discount}% OFF</div>
+                    <img src="${p.img}" class="product-img" alt="${p.name}">
+                    <div class="product-name">${p.name}</div>
+                    <div class="rating">${stars} (${p.rating})</div>
+                    <div>
+                        <span class="price">${p.price.toFixed(2)}</span>
+                        <span class="original-price">${p.oldPrice.toFixed(
+                          2
+                        )}</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-add flex-fill add-to-cart" data-id="${
+                          p.id
+                        }">
+                            <i class="bi bi-cart-plus"></i> Add
+                        </button>
+                        <button class="btn btn-buy buy-now" data-id="${p.id}">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            `);
+          });
+        }
+
+        function findProduct(id) {
+          return categoryDB[catType].find((p) => p.id === id);
+        }
+
+        $(document).on("click", ".product-card", function (e) {
+          if (!$(e.target).closest("button").length) {
+            const productId = $(this).find(".add-to-cart").data("id");
+            const product = findProduct(productId);
+
+            if (product) {
+              currentModalProduct = product;
+              modalQuantity = 1;
+
+              $("#productModalTitle").text(product.name);
+              $("#productModalImg").attr("src", product.img);
+              $("#productModalDiscount").text(`${product.discount}% OFF`);
+
+              const stars =
+                "★".repeat(Math.floor(product.rating)) +
+                "☆".repeat(5 - Math.floor(product.rating));
+              $("#productModalRating").html(`${stars} (${product.rating})`);
+
+              $("#productModalPrice").text(`${product.price.toFixed(2)}`);
+              $("#productModalOldPrice").text(`${product.oldPrice.toFixed(2)}`);
+              $("#productModalDescription").text(product.description);
+
+              let reviewsHtml = "";
+              product.reviews.forEach((review) => {
+                const reviewStars =
+                  "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+                reviewsHtml += `
+                        <div class="mb-3 p-3 bg-light rounded">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>${review.author}</strong>
+                                <span class="text-warning">${reviewStars}</span>
+                            </div>
+                            <p class="mb-0 text-muted">${review.comment}</p>
+                        </div>
+                    `;
+              });
+              $("#productModalReviews").html(reviewsHtml);
+
+              $("#modalQuantity").text(modalQuantity);
+              $("#productModal").modal("show");
+            }
+          }
+        });
+
+        $("#modalIncreaseQty").click(function () {
+          modalQuantity++;
+          $("#modalQuantity").text(modalQuantity);
+        });
+
+        $("#modalDecreaseQty").click(function () {
+          if (modalQuantity > 1) {
+            modalQuantity--;
+            $("#modalQuantity").text(modalQuantity);
+          }
+        });
+
+        $("#modalAddToCart").click(function () {
+          if (currentModalProduct) {
+            const existing = cart.find(
+              (item) => item.id === currentModalProduct.id
+            );
+            if (existing) {
+              existing.quantity += modalQuantity;
+            } else {
+              cart.push({ ...currentModalProduct, quantity: modalQuantity });
+            }
+            updateCart();
+            $("#productModal").modal("hide");
+            $("#successModal").modal("show");
+            modalQuantity = 1;
+          }
+        });
+
+        $("#modalBuyNow").click(function (e) {
+          e.preventDefault();
+          if (currentModalProduct) {
+            const checkoutItem = {
+              ...currentModalProduct,
+              quantity: modalQuantity,
+            };
+            localStorage.setItem(
+              "eliteShop_checkout",
+              JSON.stringify([checkoutItem])
+            );
+            $(this).html(
+              '<span class="spinner-border spinner-border-sm"></span> Redirecting...'
+            );
+            setTimeout(function () {
+              window.location.href = "book-now.html";
+            }, 400);
+          }
+        });
+
+        $(document).on("click", ".add-to-cart", function () {
+          const productId = $(this).data("id");
+          const product = findProduct(productId);
+
+          if (product) {
+            const existing = cart.find((item) => item.id === productId);
+            if (existing) {
+              existing.quantity++;
+            } else {
+              cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            $("#successModal").modal("show");
+          }
+        });
+
+        $(document).on("click", ".buy-now", function () {
+          const productId = $(this).data("id");
+          const product = findProduct(productId);
+
+          if (product) {
+            const checkoutItem = { ...product, quantity: 1 };
+            localStorage.setItem(
+              "eliteShop_checkout",
+              JSON.stringify([checkoutItem])
+            );
+            window.location.href = "book-now.html";
+          }
+        });
+
+        function updateCart() {
+          const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+          $(".cart-count").text(cartCount);
+
+          const cartList = $("#cartItemsList");
+          cartList.empty();
+
+          if (cart.length === 0) {
+            cartList.html(`
+                <div class="empty-cart-msg">
+                    <div class="empty-cart-icon"><i class="bi bi-cart-x"></i></div>
+                    <h5>Your cart is empty</h5>
+                    <p>Add some items to get started!</p>
+                </div>
+            `);
+          } else {
+            cart.forEach((item, index) => {
+              const cartItem = `
+                    <div class="cart-item">
+                        <div class="row align-items-center">
+                            <div class="col-3">
+                                <img src="${
+                                  item.img
+                                }" class="img-fluid rounded" alt="${item.name}">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="mb-1">${item.name}</h6>
+                                <p class="mb-1 text-danger fw-bold">${item.price.toFixed(
+                                  2
+                                )}</p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button class="btn btn-sm btn-outline-secondary decrease-qty" data-index="${index}">-</button>
+                                    <span class="fw-bold">${
+                                      item.quantity
+                                    }</span>
+                                    <button class="btn btn-sm btn-outline-secondary increase-qty" data-index="${index}">+</button>
+                                </div>
+                            </div>
+                            <div class="col-3 text-end">
+                                <i class="bi bi-trash text-danger remove-item" data-index="${index}"></i>
+                                <div class="mt-2 fw-bold">${(
+                                  item.price * item.quantity
+                                ).toFixed(2)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+              cartList.append(cartItem);
+            });
+          }
+
+          const subtotal = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+          $("#subtotalPrice").text(`${subtotal.toFixed(2)}`);
+        }
+
+        $(document).on("click", ".increase-qty", function () {
+          const index = $(this).data("index");
+          cart[index].quantity++;
+          updateCart();
+        });
+
+        $(document).on("click", ".decrease-qty", function () {
+          const index = $(this).data("index");
+          if (cart[index].quantity > 1) {
+            cart[index].quantity--;
+          } else {
+            cart.splice(index, 1);
+          }
+          updateCart();
+        });
+
+        $(document).on("click", ".remove-item", function () {
+          const index = $(this).data("index");
+          cart.splice(index, 1);
+          updateCart();
+        });
+
+        $("#clearCartBtn").click(function () {
+          if (
+            cart.length > 0 &&
+            confirm("Are you sure you want to clear your cart?")
+          ) {
+            cart = [];
+            updateCart();
+          }
+        });
+
+        $("#checkoutBtn").click(function () {
+          if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+          }
+          localStorage.setItem("eliteShop_checkout", JSON.stringify(cart));
+          window.location.href = "book-now.html";
+        });
+
+        $("#openCart, #viewCartBtn").click(function () {
+          $("#cartSidebar").addClass("active");
+          $("#overlay").fadeIn(300);
+        });
+
+        $("#closeCart, #overlay").click(function () {
+          $("#cartSidebar").removeClass("active");
+          $("#overlay").fadeOut(300);
+        });
+
+        renderCategory();
+      });
+    </script>
+  </body>
+</html>

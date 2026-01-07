@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>EliteShop | Professional Commerce</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --primary: #232f3e;
+
+        --accent: #febd69;
+
+        --light-bg: #f3f3f3;
+
+        --success: #067d62;
+
+        --danger: #c7511f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--light-bg);
+
+        font-family: "Amazon Ember", "Segoe UI", Roboto, sans-serif;
+
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+
+      .navbar {
+        background: linear-gradient(
+          135deg,
+          #232f3e 0%,
+          #37475a 100%
+        ) !important;
+
+        padding: 0.8rem 1rem;
+
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+
+        color: white !important;
+
+        font-size: 1.6rem;
+
+        letter-spacing: -0.5px;
+
+        transition: transform 0.3s;
+      }
+
+      .navbar-brand:hover {
+        transform: scale(1.05);
+      }
+
+      .cart-icon-wrapper {
+        position: relative;
+
+        cursor: pointer;
+
+        color: white;
+
+        transition: all 0.3s ease;
+
+        padding: 8px 12px;
+
+        border-radius: 4px;
+      }
+
+      .cart-icon-wrapper:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+
+        transform: translateY(-2px);
+      }
+
+      .cart-count {
+        animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+        }
+
+        50% {
+          transform: scale(1.2);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+
+        25% {
+          transform: translateX(-5px);
+        }
+
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      /* Responsive Grid */
+
+      .product-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+        gap: 20px;
+
+        padding: 20px 0;
+      }
+
+      /* Product Cards */
+
+      .product-card {
+        background: white;
+
+        border: 1px solid #ddd;
+
+        border-radius: 8px;
+
+        padding: 20px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: space-between;
+
+        transition: all 0.3s ease;
+
+        cursor: pointer;
+
+        position: relative;
+
+        overflow: hidden;
+
+        animation: slideInUp 0.5s ease forwards;
+
+        opacity: 0;
+      }
+
+      .product-card::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+
+        left: -100%;
+
+        width: 100%;
+
+        height: 100%;
+
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+
+        transition: left 0.5s;
+      }
+
+      .product-card:hover::before {
+        left: 100%;
+      }
+
+      .product-card:hover {
+        border-color: #ff9900;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+        transform: translateY(-5px);
+      }
+
+      .product-img {
+        height: 200px;
+
+        object-fit: contain;
+
+        width: 100%;
+
+        margin-bottom: 15px;
+
+        transition: transform 0.3s;
+      }
+
+      .product-name {
+        font-size: 0.95rem;
+
+        color: #0066c0;
+
+        margin-bottom: 8px;
+
+        font-weight: 500;
+
+        line-height: 1.4;
+
+        height: 40px;
+
+        overflow: hidden;
+
+        display: -webkit-box;
+
+        -webkit-line-clamp: 2;
+
+        -webkit-box-orient: vertical;
+      }
+
+      .rating {
+        color: #ffa41c;
+
+        font-size: 0.9rem;
+
+        margin-bottom: 8px;
+      }
+
+      .price {
+        font-size: 1.5rem;
+
+        font-weight: 700;
+
+        color: #b12704;
+
+        margin-bottom: 10px;
+      }
+
+      .original-price {
+        text-decoration: line-through;
+
+        color: #565959;
+
+        font-size: 0.9rem;
+
+        margin-left: 8px;
+      }
+
+      .discount-badge {
+        position: absolute;
+
+        top: 10px;
+
+        right: 10px;
+
+        background: #cc0c39;
+
+        color: white;
+
+        padding: 4px 8px;
+
+        border-radius: 4px;
+
+        font-size: 0.75rem;
+
+        font-weight: 700;
+      }
+
+      /* Sidebar Cart */
+
+      #cartSidebar {
+        position: fixed;
+
+        right: -400px;
+
+        top: 0;
+
+        width: 400px;
+
+        height: 100%;
+
+        background: white;
+
+        z-index: 2000;
+
+        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+
+        display: flex;
+
+        flex-direction: column;
+      }
+
+      @media (max-width: 450px) {
+        #cartSidebar {
+          width: 100%;
+          right: -100%;
+        }
+      }
+
+      #cartSidebar.active {
+        right: 0;
+      }
+
+      .cart-header {
+        padding: 20px;
+
+        border-bottom: 2px solid #e7e7e7;
+
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      }
+
+      .cart-body {
+        flex: 1;
+
+        overflow-y: auto;
+
+        padding: 20px;
+      }
+
+      .cart-footer {
+        border-top: 2px solid #e7e7e7;
+
+        padding: 20px;
+
+        background: #f8f9fa;
+      }
+
+      .cart-item {
+        background: white;
+
+        border: 1px solid #e7e7e7;
+
+        border-radius: 8px;
+
+        padding: 15px;
+
+        margin-bottom: 15px;
+
+        transition: all 0.3s;
+
+        animation: slideInRight 0.4s ease;
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .cart-item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .remove-item {
+        cursor: pointer;
+
+        transition: all 0.3s;
+
+        padding: 5px;
+
+        border-radius: 50%;
+      }
+
+      .remove-item:hover {
+        background-color: #fee;
+
+        color: #c7511f !important;
+
+        transform: rotate(90deg);
+      }
+
+      .overlay {
+        position: fixed;
+
+        top: 0;
+
+        left: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.6);
+
+        display: none;
+
+        z-index: 1999;
+
+        animation: fadeIn 0.3s;
+      }
+
+      /* Tab Buttons */
+
+      .nav-tabs {
+        border-bottom: 2px solid #e7e7e7;
+
+        margin-bottom: 0;
+      }
+
+      .nav-tabs .nav-link {
+        color: #555;
+
+        border: none;
+
+        margin-right: 10px;
+
+        font-weight: 600;
+
+        padding: 12px 24px;
+
+        transition: all 0.3s;
+
+        position: relative;
+      }
+
+      .nav-tabs .nav-link::after {
+        content: "";
+
+        position: absolute;
+
+        bottom: 0;
+
+        left: 50%;
+
+        width: 0;
+
+        height: 3px;
+
+        background: #ff9900;
+
+        transition: all 0.3s;
+
+        transform: translateX(-50%);
+      }
+
+      .nav-tabs .nav-link:hover {
+        color: #ff9900;
+      }
+
+      .nav-tabs .nav-link.active {
+        background-color: transparent !important;
+
+        color: #ff9900;
+
+        border: none;
+      }
+
+      .nav-tabs .nav-link.active::after {
+        width: 100%;
+      }
+
+      .btn-add {
+        background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+
+        border: 1px solid #a88734;
+
+        border-radius: 8px;
+
+        font-weight: 600;
+
+        color: #111;
+
+        transition: all 0.3s;
+
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-add:hover {
+        background: linear-gradient(to bottom, #f5d78e, #edb83a);
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-add:active {
+        transform: translateY(0);
+      }
+
+      .btn-checkout {
+        background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+
+        border: none;
+
+        border-radius: 8px;
+
+        font-weight: 700;
+
+        color: white;
+
+        padding: 14px;
+
+        transition: all 0.3s;
+
+        box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+      }
+
+      .btn-checkout:hover {
+        background: linear-gradient(135deg, #ff8800 0%, #ff6600 100%);
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 6px 16px rgba(255, 153, 0, 0.4);
+      }
+
+      .btn-buy {
+        background: linear-gradient(135deg, #067d62 0%, #055a47 100%);
+
+        border: none;
+
+        border-radius: 6px;
+
+        color: white;
+
+        font-weight: 600;
+
+        padding: 8px 16px;
+
+        transition: all 0.3s;
+      }
+
+      .btn-buy:hover {
+        background: linear-gradient(135deg, #055a47 0%, #044536 100%);
+
+        transform: scale(1.05);
+      }
+
+      .empty-cart-msg {
+        text-align: center;
+
+        padding: 60px 20px;
+
+        color: #666;
+      }
+
+      .empty-cart-icon {
+        font-size: 4rem;
+
+        color: #ddd;
+
+        margin-bottom: 20px;
+      }
+
+      /* Modal Animations */
+
+      .modal.fade .modal-dialog {
+        transform: scale(0.7);
+
+        opacity: 0;
+
+        transition: all 0.3s;
+      }
+
+      .modal.show .modal-dialog {
+        transform: scale(1);
+
+        opacity: 1;
+      }
+
+      .success-icon {
+        animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      @keyframes successPop {
+        0% {
+          transform: scale(0) rotate(0deg);
+        }
+
+        50% {
+          transform: scale(1.2) rotate(180deg);
+        }
+
+        100% {
+          transform: scale(1) rotate(360deg);
+        }
+      }
+
+      /* Stagger animation for products */
+
+      .product-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+
+      .product-card:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      .product-card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+
+      .product-card:nth-child(4) {
+        animation-delay: 0.25s;
+      }
+
+      .product-card:nth-child(5) {
+        animation-delay: 0.3s;
+      }
+
+      .product-card:nth-child(6) {
+        animation-delay: 0.35s;
+      }
+
+      .product-card:nth-child(7) {
+        animation-delay: 0.4s;
+      }
+
+      .product-card:nth-child(8) {
+        animation-delay: 0.45s;
+      }
+
+      .product-card:nth-child(9) {
+        animation-delay: 0.5s;
+      }
+
+      .product-card:nth-child(10) {
+        animation-delay: 0.55s;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">EliteShop.</a>
+
+        <button
+          class="navbar-toggler border-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <i class="bi bi-list text-white fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="index.html">Home</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-white"
+                href="category.html"
+                data-bs-toggle="dropdown"
+                >Categories</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="category.html?type=electronics"
+                    >Electronics</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="category.html?type=fashion"
+                    >Fashion</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="category.html?type=sports"
+                    >Sports</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="about-us.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="contact-us.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <div class="cart-icon-wrapper" id="openCart">
+                <i class="bi bi-cart3 fs-3"></i>
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count"
+                  >0</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <ul class="nav nav-tabs border-bottom-0" id="shopTabs" role="tablist">
+        <li class="nav-item">
+          <button
+            class="nav-link active"
+            data-bs-toggle="tab"
+            data-bs-target="#popular"
+          >
+            Popular
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#new">
+            New Arrivals
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#trending"
+          >
+            Trending
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content bg-white border p-3 rounded-bottom shadow-sm">
+        <div class="tab-pane fade show active" id="popular">
+          <div class="product-grid" id="popular-grid"></div>
+        </div>
+
+        <div class="tab-pane fade" id="new">
+          <div class="product-grid" id="new-grid"></div>
+        </div>
+
+        <div class="tab-pane fade" id="trending">
+          <div class="product-grid" id="trending-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-body text-center p-5">
+            <div class="success-icon">
+              <i
+                class="bi bi-check-circle-fill text-success"
+                style="font-size: 5rem"
+              ></i>
+            </div>
+
+            <h4 class="mt-3 fw-bold">Added to Cart!</h4>
+
+            <p class="text-muted mb-4">
+              Item has been successfully added to your basket
+            </p>
+
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-outline-secondary flex-fill"
+                data-bs-dismiss="modal"
+              >
+                Continue Shopping
+              </button>
+
+              <button
+                class="btn btn-checkout flex-fill"
+                data-bs-dismiss="modal"
+                id="viewCartBtn"
+              >
+                View Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="productModalTitle"></h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-5">
+                <img
+                  id="productModalImg"
+                  src=""
+                  class="img-fluid rounded"
+                  alt=""
+                />
+                <div class="mt-3">
+                  <span
+                    class="badge bg-danger fs-6"
+                    id="productModalDiscount"
+                  ></span>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="mb-3">
+                  <div
+                    class="rating text-warning fs-5"
+                    id="productModalRating"
+                  ></div>
+                </div>
+                <div class="mb-3">
+                  <h3
+                    class="text-danger fw-bold d-inline"
+                    id="productModalPrice"
+                  ></h3>
+                  <span
+                    class="text-muted text-decoration-line-through ms-2"
+                    id="productModalOldPrice"
+                  ></span>
+                </div>
+                <div class="mb-4">
+                  <h6 class="fw-bold">Product Description</h6>
+                  <p class="text-muted" id="productModalDescription"></p>
+                </div>
+                <div class="mb-4">
+                  <h6 class="fw-bold">Customer Reviews</h6>
+                  <div id="productModalReviews"></div>
+                </div>
+                <div class="mb-3">
+                  <label class="fw-bold mb-2">Quantity:</label>
+                  <div class="d-flex align-items-center gap-3">
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="modalDecreaseQty"
+                    >
+                      -
+                    </button>
+                    <span class="fw-bold fs-5" id="modalQuantity">1</span>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="modalIncreaseQty"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-add flex-fill" id="modalAddToCart">
+                    <i class="bi bi-cart-plus"></i> Add to Cart
+                  </button>
+                  <button class="btn btn-buy flex-fill" id="modalBuyNow">
+                    <i class="bi bi-lightning-fill"></i> Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div id="cartSidebar">
+      <div class="cart-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <h4 class="m-0 fw-bold">
+            <i class="bi bi-cart3 me-2"></i>Shopping Cart
+          </h4>
+
+          <button class="btn-close" id="closeCart"></button>
+        </div>
+
+        <div class="mt-2">
+          <small class="text-muted"
+            ><span class="cart-count">0</span> item(s) in cart</small
+          >
+        </div>
+      </div>
+
+      <div class="cart-body" id="cartItemsList"></div>
+
+      <div class="cart-footer">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">Subtotal:</h5>
+
+          <h4 class="m-0 fw-bold text-danger" id="subtotalPrice">$0.00</h4>
+        </div>
+
+        <button class="btn btn-checkout w-100 mb-2" id="checkoutBtn">
+          <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+        </button>
+
+        <button class="btn btn-outline-danger w-100" id="clearCartBtn">
+          <i class="bi bi-trash me-2"></i>Clear Cart
+        </button>
+      </div>
+    </div>
+
+    <section class="container my-5 pt-4" id="faq">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Frequently Asked Questions</h2>
+        <p class="text-muted">
+          Quick answers to common queries about our premium services.
+        </p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div
+            class="accordion accordion-flush shadow-sm border rounded"
+            id="faqAccordion"
+          >
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq1"
+                >
+                  How do I track my order status?
+                </button>
+              </h2>
+              <div
+                id="faq1"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Once your order is shipped, you will receive an email with a
+                  tracking number. You can also use the "Order Tracking" link in
+                  the footer to check live updates using your Order ID.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq2"
+                >
+                  What is your return policy?
+                </button>
+              </h2>
+              <div
+                id="faq2"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  We offer a 30-day hassle-free return policy. Products must be
+                  in their original packaging and unused condition to qualify
+                  for a full refund.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq3"
+                >
+                  Do you ship internationally?
+                </button>
+              </h2>
+              <div
+                id="faq3"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Yes, EliteShop ships to over 50 countries. Shipping costs and
+                  delivery times vary depending on your location and the
+                  selected shipping method.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq4"
+                >
+                  What payment methods do you accept?
+                </button>
+              </h2>
+              <div
+                id="faq4"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  We accept all major credit cards (Visa, MasterCard, Amex),
+                  PayPal, and encrypted UPI payments for a secure checkout
+                  experience.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq5"
+                >
+                  Are the products covered under warranty?
+                </button>
+              </h2>
+              <div
+                id="faq5"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Most of our electronic products come with a 1-year standard
+                  manufacturer warranty. Check individual product descriptions
+                  for specific warranty details.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq6"
+                >
+                  Can I change my shipping address after placing an order?
+                </button>
+              </h2>
+              <div
+                id="faq6"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Address changes are possible within 2 hours of placing an
+                  order. Please contact our support team immediately via the
+                  Contact Us page.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq7"
+                >
+                  Is my personal data secure with EliteShop?
+                </button>
+              </h2>
+              <div
+                id="faq7"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  Absolutely. We use industry-standard SSL encryption to protect
+                  your data. We never store your full credit card information on
+                  our servers.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed fw-bold"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq8"
+                >
+                  How do I cancel my order?
+                </button>
+              </h2>
+              <div
+                id="faq8"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-secondary">
+                  You can cancel your order directly from "My Account" before it
+                  enters the "Processing" stage. Once shipped, the order cannot
+                  be cancelled but can be returned.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5 class="fw-bold mb-4 text-warning">EliteShop.</h5>
+
+            <p class="text-secondary">
+              Providing premium quality products since 2020. Your one-stop shop
+              for everything professional and minimalist.
+            </p>
+
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+
+              <a href="#" class="text-white"><i class="bi bi-twitter-x"></i></a>
+
+              <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Quick Links</h6>
+
+            <ul class="list-unstyled text-secondary">
+              <li class="mb-2">
+                <a href="#" class="text-decoration-none text-secondary">Home</a>
+              </li>
+
+              <li class="mb-2">
+                <a
+                  href="about-us.html"
+                  class="text-decoration-none text-secondary"
+                  >About Us</a
+                >
+              </li>
+
+              <li class="mb-2">
+                <a
+                  href="contact-us.html"
+                  class="text-decoration-none text-secondary"
+                  >Contact Us</a
+                >
+              </li>
+
+              <li class="mb-2">
+                <a href="#" class="text-decoration-none text-secondary"
+                  >Privacy Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Support</h6>
+
+            <ul class="list-unstyled text-secondary">
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#accountModal"
+                  class="text-decoration-none text-secondary"
+                  >My Account</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#trackingModal"
+                  class="text-decoration-none text-secondary"
+                  >Order Tracking</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#returnsModal"
+                  class="text-decoration-none text-secondary"
+                  >Returns & Refunds</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#faq" class="text-decoration-none text-secondary"
+                  >FAQ</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h6 class="text-uppercase fw-bold mb-4">Join our Newsletter</h6>
+
+            <p class="text-secondary">
+              Get exclusive deals and updates straight to your inbox.
+            </p>
+
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Email address"
+              />
+
+              <button class="btn btn-warning fw-bold" type="button">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4 border-secondary" />
+
+        <div class="text-center text-secondary small">
+          <p>
+            &copy; 2026 EliteShop eCommerce. Designed for professional
+            showcasing.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="accountModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title">My Account</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4 text-center">
+            <i class="bi bi-person-circle display-1 text-primary mb-3"></i>
+            <h5>Welcome Back!</h5>
+            <p class="text-muted">
+              Please sign in to view your orders and profile.
+            </p>
+            <form class="text-start mt-3">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="name@example.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" />
+              </div>
+              <button type="button" class="btn btn-warning w-100 fw-bold">
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="trackingModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Track Your Order</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label">Order ID</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="e.g. #ES-998273"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                placeholder="registered email"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary w-100 fw-bold"
+              id="trackOrderBtn"
+            >
+              Check Status
+            </button>
+            <div id="trackResult" class="mt-3 text-center d-none">
+              <div class="alert alert-info">
+                Order Status: <span class="fw-bold">In Transit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="returnsModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title">Returns & Refunds Portal</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row">
+              <div class="col-md-6 border-end">
+                <h6>Return Process</h6>
+                <ol class="small text-muted">
+                  <li>Select the item from your order history.</li>
+                  <li>Print the pre-paid shipping label.</li>
+                  <li>Drop off the package at any partner hub.</li>
+                </ol>
+              </div>
+              <div class="col-md-6">
+                <h6>Start a Return</h6>
+                <input
+                  type="text"
+                  class="form-control mb-2"
+                  placeholder="Order Number"
+                />
+                <textarea
+                  class="form-control mb-2"
+                  rows="2"
+                  placeholder="Reason for return"
+                ></textarea>
+                <button class="btn btn-outline-danger w-100 btn-sm">
+                  Request Return
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        let cart = [];
+        const categories = ["popular", "new", "trending"];
+
+        // Enhanced Product Database with 10 items each
+        const productDB = {
+          popular: [
+            {
+              id: "pop-1",
+              name: "Premium Wireless Headphones",
+              price: 199.99,
+              oldPrice: 299.99,
+              rating: 4.5,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop",
+              description:
+                "Experience premium sound quality with advanced noise cancellation technology. Features 30-hour battery life, comfortable ear cushions, and Bluetooth 5.0 connectivity for seamless audio streaming.",
+              reviews: [
+                {
+                  author: "John D.",
+                  rating: 5,
+                  comment:
+                    "Amazing sound quality! Best headphones I've ever owned.",
+                },
+                {
+                  author: "Sarah M.",
+                  rating: 4,
+                  comment:
+                    "Great noise cancellation, very comfortable for long use.",
+                },
+              ],
+            },
+            {
+              id: "pop-2",
+              name: "Smart Watch Pro Series",
+              price: 349.99,
+              oldPrice: 449.99,
+              rating: 4.8,
+              discount: 22,
+              img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop",
+              description:
+                "Advanced fitness tracking with heart rate monitor, GPS, and sleep analysis. Water-resistant design with customizable watch faces and 5-day battery life.",
+              reviews: [
+                {
+                  author: "Mike R.",
+                  rating: 5,
+                  comment:
+                    "Perfect for fitness tracking. Battery lasts longer than advertised!",
+                },
+                {
+                  author: "Emma L.",
+                  rating: 5,
+                  comment: "Love all the features. Great value for money.",
+                },
+              ],
+            },
+            {
+              id: "pop-3",
+              name: "Ultra HD 4K Camera",
+              price: 899.99,
+              oldPrice: 1199.99,
+              rating: 4.7,
+              discount: 25,
+              img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop",
+              description:
+                "Professional-grade 4K video recording with 24MP sensor and optical image stabilization. Includes Wi-Fi connectivity and touchscreen display for easy control.",
+              reviews: [
+                {
+                  author: "David K.",
+                  rating: 5,
+                  comment: "Incredible video quality! Perfect for vlogging.",
+                },
+                {
+                  author: "Lisa P.",
+                  rating: 4,
+                  comment: "Great camera, learning curve is reasonable.",
+                },
+              ],
+            },
+            {
+              id: "pop-4",
+              name: "Ergonomic Office Chair",
+              price: 299.99,
+              oldPrice: 399.99,
+              rating: 4.6,
+              discount: 25,
+              img: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=400&h=400&fit=crop",
+              description:
+                "Premium ergonomic design with lumbar support and adjustable armrests. Breathable mesh back and comfortable seat cushion for all-day comfort.",
+              reviews: [
+                {
+                  author: "Tom B.",
+                  rating: 5,
+                  comment:
+                    "My back pain is gone! Best investment for home office.",
+                },
+                {
+                  author: "Rachel W.",
+                  rating: 4,
+                  comment: "Very comfortable, assembly was straightforward.",
+                },
+              ],
+            },
+            {
+              id: "pop-5",
+              name: "Gaming Laptop Elite",
+              price: 1499.99,
+              oldPrice: 1899.99,
+              rating: 4.9,
+              discount: 21,
+              img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=400&fit=crop",
+              description:
+                "High-performance gaming with RTX graphics, 16GB RAM, and 144Hz display. Advanced cooling system and RGB keyboard for immersive gaming experience.",
+              reviews: [
+                {
+                  author: "Alex G.",
+                  rating: 5,
+                  comment: "Runs all my games at ultra settings smoothly!",
+                },
+                {
+                  author: "Chris H.",
+                  rating: 5,
+                  comment: "Incredible performance and build quality.",
+                },
+              ],
+            },
+            {
+              id: "pop-6",
+              name: "Bluetooth Speaker XL",
+              price: 149.99,
+              oldPrice: 199.99,
+              rating: 4.4,
+              discount: 25,
+              img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop",
+              description:
+                "Powerful 360-degree sound with deep bass. Waterproof design with 20-hour battery life, perfect for outdoor adventures.",
+              reviews: [
+                {
+                  author: "Nina S.",
+                  rating: 4,
+                  comment: "Great sound for the price. Very portable!",
+                },
+                {
+                  author: "Mark T.",
+                  rating: 5,
+                  comment: "Amazing bass and battery life.",
+                },
+              ],
+            },
+            {
+              id: "pop-7",
+              name: "Fitness Tracker Band",
+              price: 79.99,
+              oldPrice: 129.99,
+              rating: 4.3,
+              discount: 38,
+              img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&h=400&fit=crop",
+              description:
+                "Track your daily activity, heart rate, and sleep patterns. Water-resistant with 7-day battery life and smartphone notifications.",
+              reviews: [
+                {
+                  author: "Sophie J.",
+                  rating: 4,
+                  comment: "Good basic fitness tracker, does what it promises.",
+                },
+                {
+                  author: "Paul M.",
+                  rating: 4,
+                  comment: "Accurate tracking and comfortable to wear.",
+                },
+              ],
+            },
+            {
+              id: "pop-8",
+              name: "Professional Drone 4K",
+              price: 699.99,
+              oldPrice: 899.99,
+              rating: 4.7,
+              discount: 22,
+              img: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&h=400&fit=crop",
+              description:
+                "Capture stunning aerial footage with 4K camera and 3-axis gimbal. Features GPS, return-to-home, and 30-minute flight time.",
+              reviews: [
+                {
+                  author: "Jake F.",
+                  rating: 5,
+                  comment: "Amazing video quality and stable flight!",
+                },
+                {
+                  author: "Anna C.",
+                  rating: 4,
+                  comment: "Great drone for beginners and pros alike.",
+                },
+              ],
+            },
+            {
+              id: "pop-9",
+              name: "Mechanical Keyboard RGB",
+              price: 129.99,
+              oldPrice: 179.99,
+              rating: 4.6,
+              discount: 28,
+              img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop",
+              description:
+                "Premium mechanical switches with customizable RGB lighting. Features anti-ghosting and programmable keys for gaming and productivity.",
+              reviews: [
+                {
+                  author: "Ryan K.",
+                  rating: 5,
+                  comment: "Best typing experience ever! Love the RGB.",
+                },
+                {
+                  author: "Kelly N.",
+                  rating: 4,
+                  comment: "Solid build quality, switches feel great.",
+                },
+              ],
+            },
+            {
+              id: "pop-10",
+              name: "Portable Power Bank 20000mAh",
+              price: 49.99,
+              oldPrice: 79.99,
+              rating: 4.5,
+              discount: 38,
+              img: "Assets/Portable-Power-Bank-20000mAh.jpeg",
+              description:
+                "High-capacity power bank with fast charging support. Multiple USB ports and LED display showing remaining battery percentage.",
+              reviews: [
+                {
+                  author: "Steve L.",
+                  rating: 5,
+                  comment:
+                    "Charges my phone multiple times. Essential for travel!",
+                },
+                {
+                  author: "Maria V.",
+                  rating: 4,
+                  comment: "Great capacity and fast charging.",
+                },
+              ],
+            },
+          ],
+          new: [
+            {
+              id: "new-1",
+              name: "Wireless Charging Pad",
+              price: 39.99,
+              oldPrice: 59.99,
+              rating: 4.4,
+              discount: 33,
+              img: "Assets/Wireless-Charging-Pad-Fast.jpeg",
+              description:
+                "Fast wireless charging for compatible devices. Sleek design with LED indicator and overcharge protection.",
+              reviews: [
+                {
+                  author: "Ben H.",
+                  rating: 4,
+                  comment: "Charges quickly and looks great on my desk.",
+                },
+                {
+                  author: "Amy R.",
+                  rating: 5,
+                  comment: "No more tangled cables! Love it.",
+                },
+              ],
+            },
+            {
+              id: "new-2",
+              name: "Smart Home Hub",
+              price: 129.99,
+              oldPrice: 169.99,
+              rating: 4.6,
+              discount: 24,
+              img: "Assets/Smart-Home-Hub.jpeg",
+              description:
+                "Control all your smart devices from one hub. Voice control compatible with Alexa and Google Assistant.",
+              reviews: [
+                {
+                  author: "Dan W.",
+                  rating: 5,
+                  comment: "Makes home automation so easy!",
+                },
+                {
+                  author: "Olivia M.",
+                  rating: 4,
+                  comment: "Setup was simple, works perfectly.",
+                },
+              ],
+            },
+            {
+              id: "new-3",
+              name: "Noise Cancelling Earbuds",
+              price: 179.99,
+              oldPrice: 229.99,
+              rating: 4.7,
+              discount: 22,
+              img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop",
+              description:
+                "True wireless earbuds with active noise cancellation. IPX4 water resistance and 24-hour battery life with charging case.",
+              reviews: [
+                {
+                  author: "Tyler J.",
+                  rating: 5,
+                  comment: "Sound quality is incredible for the size!",
+                },
+                {
+                  author: "Grace P.",
+                  rating: 4,
+                  comment: "Great fit and excellent noise cancellation.",
+                },
+              ],
+            },
+            {
+              id: "new-4",
+              name: "LED Desk Lamp Smart",
+              price: 59.99,
+              oldPrice: 89.99,
+              rating: 4.5,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop",
+              description:
+                "Adjustable brightness and color temperature. USB charging port and touch controls for easy operation.",
+              reviews: [
+                {
+                  author: "Helen D.",
+                  rating: 5,
+                  comment: "Perfect lighting for work. Eye-saver!",
+                },
+                {
+                  author: "Brian S.",
+                  rating: 4,
+                  comment: "Great design and functionality.",
+                },
+              ],
+            },
+            {
+              id: "new-5",
+              name: "Portable SSD 1TB",
+              price: 149.99,
+              oldPrice: 199.99,
+              rating: 4.8,
+              discount: 25,
+              img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=400&fit=crop",
+              description:
+                "Ultra-fast data transfer with USB-C connectivity. Compact aluminum design and hardware encryption for security.",
+              reviews: [
+                {
+                  author: "Eric N.",
+                  rating: 5,
+                  comment: "Lightning fast! Perfect for video editing.",
+                },
+                {
+                  author: "Diana F.",
+                  rating: 5,
+                  comment: "Portable and reliable storage solution.",
+                },
+              ],
+            },
+            {
+              id: "new-6",
+              name: "Webcam 1080P HD",
+              price: 89.99,
+              oldPrice: 129.99,
+              rating: 4.4,
+              discount: 31,
+              img: "Assets/Webcam-1080P-HD-Pro.jpeg",
+              description:
+                "Crystal-clear 1080p video with autofocus and built-in microphone. Perfect for video calls and streaming.",
+              reviews: [
+                {
+                  author: "Frank G.",
+                  rating: 4,
+                  comment: "Great quality for video meetings.",
+                },
+                {
+                  author: "Carol B.",
+                  rating: 5,
+                  comment: "Clear image and good sound quality.",
+                },
+              ],
+            },
+            {
+              id: "new-7",
+              name: "Smart Thermostat",
+              price: 199.99,
+              oldPrice: 249.99,
+              rating: 4.6,
+              discount: 20,
+              img: "https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=400&h=400&fit=crop",
+              description:
+                "Energy-efficient temperature control with smartphone app. Learns your schedule and adjusts automatically.",
+              reviews: [
+                {
+                  author: "Greg T.",
+                  rating: 5,
+                  comment: "Reduced my energy bills significantly!",
+                },
+                {
+                  author: "Laura K.",
+                  rating: 4,
+                  comment: "Easy installation and great features.",
+                },
+              ],
+            },
+            {
+              id: "new-8",
+              name: "Robot Vacuum Cleaner",
+              price: 399.99,
+              oldPrice: 549.99,
+              rating: 4.7,
+              discount: 27,
+              img: "Assets/Robot-Vacuum-Cleaner.jpeg",
+              description:
+                "Smart navigation with app control and scheduling. Strong suction with HEPA filter and auto-charging dock.",
+              reviews: [
+                {
+                  author: "Ian M.",
+                  rating: 5,
+                  comment: "Cleans amazingly well! Love the scheduling.",
+                },
+                {
+                  author: "Jessica Y.",
+                  rating: 4,
+                  comment: "Makes cleaning so much easier.",
+                },
+              ],
+            },
+            {
+              id: "new-9",
+              name: "Smart Doorbell Camera",
+              price: 159.99,
+              oldPrice: 199.99,
+              rating: 4.5,
+              discount: 20,
+              img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=400&fit=crop",
+              description:
+                "HD video doorbell with two-way audio and motion detection. Night vision and cloud storage for recordings.",
+              reviews: [
+                {
+                  author: "Keith P.",
+                  rating: 5,
+                  comment: "Great security feature for my home!",
+                },
+                {
+                  author: "Monica Z.",
+                  rating: 4,
+                  comment: "Clear video and works reliably.",
+                },
+              ],
+            },
+            {
+              id: "new-10",
+              name: "Air Purifier HEPA",
+              price: 249.99,
+              oldPrice: 329.99,
+              rating: 4.8,
+              discount: 24,
+              img: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&h=400&fit=crop",
+              description:
+                "True HEPA filter removes 99.97% of particles. Quiet operation with air quality sensor and auto mode.",
+              reviews: [
+                {
+                  author: "Neil A.",
+                  rating: 5,
+                  comment: "Breathing feels easier, air quality improved!",
+                },
+                {
+                  author: "Patricia Q.",
+                  rating: 5,
+                  comment: "Excellent for allergies. Quiet and effective.",
+                },
+              ],
+            },
+          ],
+          trending: [
+            {
+              id: "trend-1",
+              name: "VR Headset Pro",
+              price: 499.99,
+              oldPrice: 649.99,
+              rating: 4.7,
+              discount: 23,
+              img: "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=400&h=400&fit=crop",
+              description:
+                "Immersive virtual reality experience with high-resolution displays. Comfortable design with adjustable straps and built-in audio.",
+              reviews: [
+                {
+                  author: "Oscar E.",
+                  rating: 5,
+                  comment: "Mind-blowing VR experience!",
+                },
+                {
+                  author: "Quinn R.",
+                  rating: 4,
+                  comment: "Great headset, extensive game library.",
+                },
+              ],
+            },
+            {
+              id: "trend-2",
+              name: "Electric Scooter",
+              price: 599.99,
+              oldPrice: 799.99,
+              rating: 4.6,
+              discount: 25,
+              img: "Assets/Electric-Scooter.jpeg",
+              description:
+                "Eco-friendly transportation with 25-mile range. Foldable design with LED lights and shock absorption.",
+              reviews: [
+                {
+                  author: "Sam O.",
+                  rating: 5,
+                  comment: "Perfect for commuting! Smooth ride.",
+                },
+                {
+                  author: "Tina U.",
+                  rating: 4,
+                  comment: "Great battery life and portable.",
+                },
+              ],
+            },
+            {
+              id: "trend-3",
+              name: "Smart Mirror Display",
+              price: 299.99,
+              oldPrice: 399.99,
+              rating: 4.5,
+              discount: 25,
+              img: "Assets/Smart-Mirror-Display.jpeg",
+              description:
+                "Interactive mirror with touchscreen display. Shows weather, news, calendar, and more while you get ready.",
+              reviews: [
+                {
+                  author: "Victor I.",
+                  rating: 5,
+                  comment:
+                    "So futuristic! Love checking news while brushing teeth.",
+                },
+                {
+                  author: "Wendy X.",
+                  rating: 4,
+                  comment: "Cool tech, easy to set up.",
+                },
+              ],
+            },
+            {
+              id: "trend-4",
+              name: "Espresso Machine Auto",
+              price: 449.99,
+              oldPrice: 599.99,
+              rating: 4.8,
+              discount: 25,
+              img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400&h=400&fit=crop",
+              description:
+                "Professional-quality espresso at home. One-touch operation with milk frother and customizable settings.",
+              reviews: [
+                {
+                  author: "Xavier L.",
+                  rating: 5,
+                  comment: "Café-quality espresso at home!",
+                },
+                {
+                  author: "Yara C.",
+                  rating: 5,
+                  comment: "Best coffee machine I've owned.",
+                },
+              ],
+            },
+            {
+              id: "trend-5",
+              name: "Standing Desk Electric",
+              price: 399.99,
+              oldPrice: 549.99,
+              rating: 4.7,
+              discount: 27,
+              img: "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=400&h=400&fit=crop",
+              description:
+                "Motorized height-adjustable desk with memory presets. Spacious surface and anti-collision technology.",
+              reviews: [
+                {
+                  author: "Zach V.",
+                  rating: 5,
+                  comment: "Great for alternating sitting and standing!",
+                },
+                {
+                  author: "Alice B.",
+                  rating: 4,
+                  comment: "Sturdy and quiet motor.",
+                },
+              ],
+            },
+            {
+              id: "trend-6",
+              name: "Portable Projector 4K",
+              price: 349.99,
+              oldPrice: 449.99,
+              rating: 4.6,
+              discount: 22,
+              img: "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=400&h=400&fit=crop",
+              description:
+                "Compact 4K projector with built-in streaming apps. Bright output and automatic keystone correction.",
+              reviews: [
+                {
+                  author: "Bob D.",
+                  rating: 5,
+                  comment: "Amazing picture quality for the size!",
+                },
+                {
+                  author: "Cathy E.",
+                  rating: 4,
+                  comment: "Great for movie nights.",
+                },
+              ],
+            },
+            {
+              id: "trend-7",
+              name: "Smart LED Strip Lights",
+              price: 29.99,
+              oldPrice: 49.99,
+              rating: 4.4,
+              discount: 40,
+              img: "Assets/Smart-LED-Strip-Lights.jpeg",
+              description:
+                "Color-changing LED strips with app control. Music sync mode and voice assistant compatibility.",
+              reviews: [
+                {
+                  author: "Drew F.",
+                  rating: 4,
+                  comment: "Awesome lighting effects!",
+                },
+                {
+                  author: "Emma G.",
+                  rating: 5,
+                  comment: "Perfect for gaming setup.",
+                },
+              ],
+            },
+            {
+              id: "trend-8",
+              name: "Digital Drawing Tablet",
+              price: 199.99,
+              oldPrice: 279.99,
+              rating: 4.7,
+              discount: 29,
+              img: "Assets/Digital-Drawing-Tablet.jpeg",
+              description:
+                "Pressure-sensitive drawing tablet with 8192 levels. Includes stylus and compatible with major design software.",
+              reviews: [
+                {
+                  author: "Fiona H.",
+                  rating: 5,
+                  comment: "Perfect for digital art!",
+                },
+                {
+                  author: "George I.",
+                  rating: 4,
+                  comment: "Great sensitivity and accuracy.",
+                },
+              ],
+            },
+            {
+              id: "trend-9",
+              name: "Wireless Gaming Mouse",
+              price: 79.99,
+              oldPrice: 119.99,
+              rating: 4.6,
+              discount: 33,
+              img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop",
+              description:
+                "High-precision gaming mouse with customizable DPI. Ergonomic design with programmable buttons and RGB lighting.",
+              reviews: [
+                {
+                  author: "Henry J.",
+                  rating: 5,
+                  comment: "Super responsive for gaming!",
+                },
+                {
+                  author: "Iris K.",
+                  rating: 4,
+                  comment: "Comfortable and accurate.",
+                },
+              ],
+            },
+            {
+              id: "trend-10",
+              name: "USB-C Hub Multi-Port",
+              price: 49.99,
+              oldPrice: 69.99,
+              rating: 4.5,
+              discount: 29,
+              img: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=400&h=400&fit=crop",
+              description:
+                "All-in-one connectivity solution with HDMI, USB 3.0, and SD card reader. Compact aluminum design.",
+              reviews: [
+                {
+                  author: "Jack L.",
+                  rating: 5,
+                  comment: "Essential for my laptop!",
+                },
+                {
+                  author: "Karen M.",
+                  rating: 4,
+                  comment: "Works perfectly, great build quality.",
+                },
+              ],
+            },
+          ],
+        };
+
+        let modalQuantity = 1;
+        let currentModalProduct = null;
+
+        // Show product modal
+        $(document).on("click", ".product-card", function (e) {
+          if (!$(e.target).closest("button").length) {
+            const productId = $(this).find(".add-to-cart").data("id");
+            const product = findProduct(productId);
+
+            if (product) {
+              currentModalProduct = product;
+              modalQuantity = 1;
+
+              $("#productModalTitle").text(product.name);
+              $("#productModalImg").attr("src", product.img);
+              $("#productModalDiscount").text(`${product.discount}% OFF`);
+
+              const stars =
+                "★".repeat(Math.floor(product.rating)) +
+                "☆".repeat(5 - Math.floor(product.rating));
+              $("#productModalRating").html(`${stars} (${product.rating})`);
+
+              $("#productModalPrice").text(`$${product.price.toFixed(2)}`);
+              $("#productModalOldPrice").text(
+                `$${product.oldPrice.toFixed(2)}`
+              );
+              $("#productModalDescription").text(product.description);
+
+              // Render reviews
+              let reviewsHtml = "";
+              product.reviews.forEach((review) => {
+                const reviewStars =
+                  "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+                reviewsHtml += `
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>${review.author}</strong>
+                            <span class="text-warning">${reviewStars}</span>
+                        </div>
+                        <p class="mb-0 text-muted">${review.comment}</p>
+                    </div>
+                `;
+              });
+              $("#productModalReviews").html(reviewsHtml);
+
+              $("#modalQuantity").text(modalQuantity);
+              $("#productModal").modal("show");
+            }
+          }
+        });
+
+        // Modal increase quantity
+        $("#modalIncreaseQty").click(function () {
+          modalQuantity++;
+          $("#modalQuantity").text(modalQuantity);
+        });
+
+        // Modal decrease quantity
+        $("#modalDecreaseQty").click(function () {
+          if (modalQuantity > 1) {
+            modalQuantity--;
+            $("#modalQuantity").text(modalQuantity);
+          }
+        });
+
+        // Modal add to cart
+        $("#modalAddToCart").click(function () {
+          if (currentModalProduct) {
+            const existing = cart.find(
+              (item) => item.id === currentModalProduct.id
+            );
+            if (existing) {
+              existing.quantity += modalQuantity;
+            } else {
+              cart.push({ ...currentModalProduct, quantity: modalQuantity });
+            }
+            updateCart();
+            $("#productModal").modal("hide");
+            $("#successModal").modal("show");
+            modalQuantity = 1;
+          }
+        });
+
+        // Modal buy now
+        $("#modalBuyNow").click(function (e) {
+          e.preventDefault(); // Prevent default link behavior if any
+          if (currentModalProduct) {
+            // Save current selection to localStorage so book-now.html can retrieve it
+            const checkoutItem = {
+              ...currentModalProduct,
+              quantity: modalQuantity,
+            };
+            localStorage.setItem(
+              "eliteShop_checkout",
+              JSON.stringify([checkoutItem])
+            );
+
+            // Visual feedback
+            $(this).html(
+              '<span class="spinner-border spinner-border-sm"></span> Redirecting...'
+            );
+
+            // Redirect
+            setTimeout(function () {
+              window.location.href = "book-now.html";
+            }, 400);
+          }
+        });
+
+        // Render products for each category
+        function renderProducts() {
+          categories.forEach((cat) => {
+            const products = productDB[cat];
+            const grid = $(`#${cat}-grid`);
+            grid.empty();
+
+            products.forEach((product) => {
+              const stars =
+                "★".repeat(Math.floor(product.rating)) +
+                "☆".repeat(5 - Math.floor(product.rating));
+              const card = `
+                    <div class="product-card">
+                        <div class="discount-badge">${
+                          product.discount
+                        }% OFF</div>
+                        <img src="${product.img}" class="product-img" alt="${
+                product.name
+              }">
+                        <div class="product-name">${product.name}</div>
+                        <div class="rating">${stars} (${product.rating})</div>
+                        <div>
+                            <span class="price">$${product.price.toFixed(
+                              2
+                            )}</span>
+                            <span class="original-price">$${product.oldPrice.toFixed(
+                              2
+                            )}</span>
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <button class="btn btn-add flex-fill add-to-cart" data-id="${
+                              product.id
+                            }">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-buy buy-now" data-id="${
+                              product.id
+                            }">
+                                <i class="bi bi-lightning-fill"></i> Buy
+                            </button>
+                        </div>
+                    </div>
+                `;
+              grid.append(card);
+            });
+          });
+        }
+
+        // Find product by ID
+        function findProduct(id) {
+          for (let cat of categories) {
+            const product = productDB[cat].find((p) => p.id === id);
+            if (product) return product;
+          }
+          return null;
+        }
+
+        // Add to cart
+        $(document).on("click", ".add-to-cart", function () {
+          const productId = $(this).data("id");
+          const product = findProduct(productId);
+
+          if (product) {
+            const existing = cart.find((item) => item.id === productId);
+            if (existing) {
+              existing.quantity++;
+            } else {
+              cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            $("#successModal").modal("show");
+          }
+        });
+
+        // Buy now
+        $(document).on("click", ".buy-now", function () {
+          const productId = $(this).data("id");
+          const product = findProduct(productId);
+
+          if (product) {
+            // Set quantity to 1 for quick buy
+            const checkoutItem = { ...product, quantity: 1 };
+            localStorage.setItem(
+              "eliteShop_checkout",
+              JSON.stringify([checkoutItem])
+            );
+
+            // Redirect immediately
+            window.location.href = "book-now.html";
+          }
+        });
+
+        // Update cart display
+        function updateCart() {
+          const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+          $(".cart-count").text(cartCount);
+
+          const cartList = $("#cartItemsList");
+          cartList.empty();
+
+          if (cart.length === 0) {
+            cartList.html(`
+                <div class="empty-cart-msg">
+                    <div class="empty-cart-icon"><i class="bi bi-cart-x"></i></div>
+                    <h5>Your cart is empty</h5>
+                    <p>Add some items to get started!</p>
+                </div>
+            `);
+          } else {
+            cart.forEach((item, index) => {
+              const cartItem = `
+                    <div class="cart-item">
+                        <div class="row align-items-center">
+                            <div class="col-3">
+                                <img src="${
+                                  item.img
+                                }" class="img-fluid rounded" alt="${item.name}">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="mb-1">${item.name}</h6>
+                                <p class="mb-1 text-danger fw-bold">$${item.price.toFixed(
+                                  2
+                                )}</p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button class="btn btn-sm btn-outline-secondary decrease-qty" data-index="${index}">-</button>
+                                    <span class="fw-bold">${
+                                      item.quantity
+                                    }</span>
+                                    <button class="btn btn-sm btn-outline-secondary increase-qty" data-index="${index}">+</button>
+                                </div>
+                            </div>
+                            <div class="col-3 text-end">
+                                <i class="bi bi-trash text-danger remove-item" data-index="${index}"></i>
+                                <div class="mt-2 fw-bold">$${(
+                                  item.price * item.quantity
+                                ).toFixed(2)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+              cartList.append(cartItem);
+            });
+          }
+
+          const subtotal = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+          $("#subtotalPrice").text(`$${subtotal.toFixed(2)}`);
+        }
+
+        // Increase quantity
+        $(document).on("click", ".increase-qty", function () {
+          const index = $(this).data("index");
+          cart[index].quantity++;
+          updateCart();
+        });
+
+        // Decrease quantity
+        $(document).on("click", ".decrease-qty", function () {
+          const index = $(this).data("index");
+          if (cart[index].quantity > 1) {
+            cart[index].quantity--;
+          } else {
+            cart.splice(index, 1);
+          }
+          updateCart();
+        });
+
+        // Remove item
+        $(document).on("click", ".remove-item", function () {
+          const index = $(this).data("index");
+          cart.splice(index, 1);
+          updateCart();
+        });
+
+        // Clear cart
+        $("#clearCartBtn").click(function () {
+          if (
+            cart.length > 0 &&
+            confirm("Are you sure you want to clear your cart?")
+          ) {
+            cart = [];
+            updateCart();
+          }
+        });
+
+        // Checkout
+        $("#checkoutBtn").click(function () {
+          if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+          }
+
+          // Save the entire current cart to localStorage for checkout
+          localStorage.setItem("eliteShop_checkout", JSON.stringify(cart));
+
+          // Redirect
+          window.location.href = "book-now.html";
+        });
+
+        // Open cart sidebar
+        $("#openCart, #viewCartBtn").click(function () {
+          $("#cartSidebar").addClass("active");
+          $("#overlay").fadeIn(300);
+        });
+
+        // Close cart sidebar
+        $("#closeCart, #overlay").click(function () {
+          $("#cartSidebar").removeClass("active");
+          $("#overlay").fadeOut(300);
+        });
+
+        // Initialize
+        renderProducts();
+      });
+    </script>
+  </body>
+</html>

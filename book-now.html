@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | EliteShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary: #232f3e;
+            --accent: #ff9900;
+            --light-bg: #f3f3f3;
+            --success: #067d62;
+        }
+
+        body { background-color: var(--light-bg); font-family: 'Segoe UI', Roboto, sans-serif; }
+
+        .navbar {
+            background: linear-gradient(135deg, #232f3e 0%, #37475a 100%) !important;
+            padding: 0.5rem 1rem;
+        }
+
+        /* Checkout Container */
+        .checkout-container { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 25px; }
+        .step-header { border-bottom: 2px solid #f3f3f3; padding-bottom: 15px; margin-bottom: 20px; color: var(--primary); }
+        
+        /* Payment Selection */
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-option:hover { border-color: var(--accent); background-color: #fffaf0; }
+        .payment-option.selected { border-color: var(--accent); background-color: #fffaf0; border-width: 2px; }
+
+        /* Card Input UI */
+        .card-input-box { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 15px; }
+        
+        /* Sidebar Summary */
+        .summary-box { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; position: sticky; top: 90px; }
+        
+        .btn-pay {
+            background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+            border: 1px solid #a88734;
+            color: #111;
+            font-weight: 700;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        .btn-pay:hover { background: linear-gradient(to bottom, #f5d78e, #edb83a); }
+
+        /* Success Animation */
+        .success-checkmark { font-size: 5rem; color: var(--success); animation: scaleUp 0.5s ease-out; }
+        @keyframes scaleUp { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="index.html">EliteShop.</a>
+            <span class="text-white-50"><i class="bi bi-shield-lock-fill me-2"></i>Secure Checkout</span>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="checkout-container shadow-sm mb-4">
+                    <h4 class="step-header">1. Shipping Information</h4>
+                    <form id="shippingForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" placeholder="Street address, P.O. box, company name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Zip Code</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-container shadow-sm">
+                    <h4 class="step-header">2. Payment Method</h4>
+                    
+                    <div class="payment-option selected" onclick="selectPayment(this)">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="radio" name="payment" checked>
+                                <span class="fw-bold ms-2">Credit or Debit Card</span>
+                            </div>
+                            <div>
+                                <img src="https://cdn-icons-png.flaticon.com/512/349/349221.png" width="40" alt="Visa">
+                                <img src="https://cdn-icons-png.flaticon.com/512/349/349228.png" width="40" alt="Mastercard">
+                            </div>
+                        </div>
+                        
+                        <div class="card-input-box">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">CVV</label>
+                                    <input type="password" class="form-control" placeholder="***">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-option mt-3" onclick="selectPayment(this)">
+                        <input type="radio" name="payment">
+                        <span class="fw-bold ms-2">PayPal</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174861.png" width="25" class="ms-2">
+                    </div>
+
+                    <div class="payment-option mt-3" onclick="selectPayment(this)">
+                        <input type="radio" name="payment">
+                        <span class="fw-bold ms-2">Net Banking / UPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="summary-box shadow-sm">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Items Total:</span>
+                        <span id="orderSubtotal">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping:</span>
+                        <span class="text-success fw-bold">FREE</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax:</span>
+                        <span>$0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fw-bold">Order Total:</h5>
+                        <h5 class="fw-bold text-danger" id="orderTotal">$0.00</h5>
+                    </div>
+                    <button class="btn btn-pay w-100 mb-3" id="finalPayBtn">PLACE YOUR ORDER</button>
+                    <p class="text-center text-muted small"><i class="bi bi-shield-fill-check"></i> SSL Secure Encryption</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="paymentSuccessModal" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg text-center p-5">
+                <div class="success-checkmark mb-4">
+                    <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <h2 class="fw-bold">Order Placed!</h2>
+                <p class="text-muted">Thank you for your purchase. Your order #827364 is being processed. A confirmation email has been sent to you.</p>
+                <div class="mt-4">
+                    <a href="index.html" class="btn btn-primary px-4 py-2">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    $(document).ready(function() {
+        // 1. Retrieve the checkout data from localStorage
+        const checkoutData = JSON.parse(localStorage.getItem('eliteShop_checkout'));
+
+        // 2. Validate data and calculate totals
+        if (checkoutData && checkoutData.length > 0) {
+            let subtotal = 0;
+            
+            // Calculate total based on items passed from the home page
+            checkoutData.forEach(item => {
+                subtotal += item.price * (item.quantity || 1);
+            });
+
+            // Update the UI with real data
+            $('#orderSubtotal, #orderTotal').text('$' + subtotal.toFixed(2));
+        } else {
+            // If no data exists (e.g., direct page access), send user back to shop
+            alert("Your checkout session has expired or is empty.");
+            window.location.href = "index.html";
+        }
+
+        // 3. Payment Option Selection Logic
+        window.selectPayment = function(element) {
+            // Uncheck all, then check the clicked one
+            $('.payment-option').removeClass('selected').find('input').prop('checked', false);
+            $(element).addClass('selected').find('input').prop('checked', true);
+            
+            // Optional: Smoothly show/hide card details based on selection
+            if($(element).find('span').text().includes('Credit')) {
+                $('.card-input-box').slideDown();
+            } else {
+                $('.card-input-box').slideUp();
+            }
+        };
+
+        // 4. Final Payment Processing Simulation
+        $('#finalPayBtn').click(function() {
+            const btn = $(this);
+            
+            // Basic Form Validation Check (Visual only)
+            btn.html('<span class="spinner-border spinner-border-sm"></span> Verifying Payment...');
+            btn.prop('disabled', true);
+
+            // Simulate processing time
+            setTimeout(function() {
+                // Clear the checkout data from storage after successful order
+                localStorage.removeItem('eliteShop_checkout');
+                
+                // Show Success Modal
+                $('#paymentSuccessModal').modal('show');
+                
+                // Reset button state
+                btn.html('PLACE YOUR ORDER').prop('disabled', false);
+            }, 2500);
+        });
+    });
+</script>
+</body>
+</html>
